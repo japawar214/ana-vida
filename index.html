@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Nosso Tempo Juntos 💕 Jai & Ana</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* ========== CSS CUSTOM PROPERTIES ========== */
+        :root {
+            --bg-from: #FFF0F3;
+            --bg-to: #FFE4EC;
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --card-border: rgba(255, 255, 255, 0.5);
+            --accent-primary: #E91E63;
+            --accent-secondary: #FF6B9D;
+            --accent-hover: #C2185B;
+            --text-heading: #2D2D2D;
+            --text-body: #555555;
+            --text-caption: #999999;
+            --heart-1: #FF4081;
+            --heart-2: #FF80AB;
+            --heart-3: #F8BBD0;
+            --font-heading: 'Great Vibes', cursive;
+            --font-body: 'Nunito', sans-serif;
+            --font-clock: 'Poppins', sans-serif;
+            --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --radius: 20px;
+            --shadow: 0 8px 32px rgba(233, 30, 99, 0.12);
+            --shadow-hover: 0 12px 48px rgba(233, 30, 99, 0.2);
+        }
+
+        /* ========== CRITICAL RESET & BASE ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-body);
+            background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-to) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: pageLoad 0.8s ease-out 0.1s forwards;
+        }
+
+        @keyframes pageLoad {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== FLOATING HEARTS BACKGROUND ========== */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -60px;
+            font-size: 20px;
+            opacity: 0;
+            will-change: transform, opacity;
+            animation: floatHeart linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.5);
+            }
+            10% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-110vh) translateX(var(--drift)) rotate(var(--rotate)) scale(1);
+            }
+        }
+
+        .floating-heart:nth-child(1) { left: 5%; animation-duration: 12s; animation-delay: 0s; font-size: 16px; --drift: 30px; --rotate: 45deg; }
+        .floating-heart:nth-child(2) { left: 12%; animation-duration: 15s; animation-delay: 1s; font-size: 22px; --drift: -20px; --rotate: -30deg; }
+        .floating-heart:nth-child(3) { left: 20%; animation-duration: 11s; animation-delay: 3s; font-size: 14px; --drift: 40px; --rotate: 60deg; }
+        .floating-heart:nth-child(4) { left: 28%; animation-duration: 14s; animation-delay: 2s; font-size: 18px; --drift: -35px; --rotate: -45deg; }
+        .floating-heart:nth-child(5) { left: 35%; animation-duration: 13s; animation-delay: 5s; font-size: 24px; --drift: 25px; --rotate: 30deg; }
+        .floating-heart:nth-child(6) { left: 42%; animation-duration: 16s; animation-delay: 0.5s; font-size: 12px; --drift: -15px; --rotate: -60deg; }
+        .floating-heart:nth-child(7) { left: 50%; animation-duration: 10s; animation-delay: 4s; font-size: 20px; --drift: 50px; --rotate: 90deg; }
+        .floating-heart:nth-child(8) { left: 58%; animation-duration: 17s; animation-delay: 1.5s; font-size: 15px; --drift: -40px; --rotate: -20deg; }
+        .floating-heart:nth-child(9) { left: 65%; animation-duration: 12s; animation-delay: 3.5s; font-size: 26px; --drift: 20px; --rotate: 50deg; }
+        .floating-heart:nth-child(10) { left: 72%; animation-duration: 14s; animation-delay: 2.5s; font-size: 13px; --drift: -30px; --rotate: -70deg; }
+        .floating-heart:nth-child(11) { left: 78%; animation-duration: 11s; animation-delay: 6s; font-size: 19px; --drift: 35px; --rotate: 40deg; }
+        .floating-heart:nth-child(12) { left: 85%; animation-duration: 15s; animation-delay: 0.8s; font-size: 17px; --drift: -25px; --rotate: -35deg; }
+        .floating-heart:nth-child(13) { left: 90%; animation-duration: 13s; animation-delay: 4.5s; font-size: 21px; --drift: 15px; --rotate: 55deg; }
+        .floating-heart:nth-child(14) { left: 95%; animation-duration: 16s; animation-delay: 2.2s; font-size: 11px; --drift: -45px; --rotate: -50deg; }
+        .floating-heart:nth-child(15) { left: 8%; animation-duration: 18s; animation-delay: 7s; font-size: 23px; --drift: 30px; --rotate: 25deg; }
+        .floating-heart:nth-child(16) { left: 38%; animation-duration: 10s; animation-delay: 5.5s; font-size: 16px; --drift: -20px; --rotate: -80deg; }
+        .floating-heart:nth-child(17) { left: 55%; animation-duration: 19s; animation-delay: 1.2s; font-size: 14px; --drift: 45px; --rotate: 70deg; }
+        .floating-heart:nth-child(18) { left: 82%; animation-duration: 12s; animation-delay: 3.8s; font-size: 25px; --drift: -10px; --rotate: -15deg; }
+
+        /* ========== LAYOUT ========== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            text-align: center;
+            padding: 24px 0 16px;
+        }
+
+        .hero-heading {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            color: var(--accent-primary);
+            font-size: clamp(1.6rem, 5vw, 2.8rem);
+            line-height: 1.4;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease-out 0.3s forwards;
+        }
+
+        .distance-label, .time-gap-label {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--text-body);
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            margin-bottom: 6px;
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease-out 0.5s forwards;
+        }
+
+        .time-gap-label {
+            animation-delay: 0.6s;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== LOVE QUOTE ========== */
+        .love-quote {
+            font-family: var(--font-body);
+            font-style: italic;
+            color: var(--accent-secondary);
+            font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+            text-align: center;
+            padding: 12px 20px;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeSlideUp 1s ease-out 0.8s forwards;
+            min-height: 3em;
+        }
+
+        /* ========== CARDS AREA ========== */
+        .cards-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-jai {
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: cardSlideInLeft 0.7s ease-out 0.4s forwards;
+        }
+
+        .card-ana {
+            opacity: 0;
+            transform: translateX(30px);
+            animation: cardSlideInRight 0.7s ease-out 0.6s forwards;
+        }
+
+        @keyframes cardSlideInLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes cardSlideInRight {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-flag {
+            font-size: 28px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            color: var(--text-heading);
+        }
+
+        .card-subtitle {
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            color: var(--text-caption);
+            font-weight: 600;
+        }
+
+        /* ========== LIVE CLOCK ========== */
+        .live-clock {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .clock-time {
+            font-family: var(--font-clock);
+            font-weight: 600;
+            font-size: clamp(2.2rem, 8vw, 3rem);
+            color: var(--text-heading);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .clock-digit {
+            display: inline-block;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .clock-digit.changing {
+            animation: digitFade 0.35s ease;
+        }
+
+        @keyframes digitFade {
+            0% { opacity: 0.3; transform: translateY(-4px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .clock-date {
+            font-family: var(--font-body);
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            color: var(--text-caption);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .clock-zone-label {
+            font-size: 0.75rem;
+            color: var(--accent-secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* ========== CONNECTING THREAD ========== */
+        .thread-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 0;
+            position: relative;
+        }
+
+        .thread-line {
+            width: 2px;
+            height: 50px;
+            background: repeating-linear-gradient(
+                to bottom,
+                var(--accent-secondary) 0px,
+                var(--accent-secondary) 6px,
+                transparent 6px,
+                transparent 12px
+            );
+            animation: threadPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes threadPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .thread-heart {
+            position: absolute;
+            font-size: 24px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            z-index: 2;
+            user-select: none;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .thread-heart:active {
+            transform: scale(1.3);
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        /* ========== CONVERTER SECTION ========== */
+        .converter-section {
+            margin-top: 24px;
+        }
+
+        .converter-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease-out 0.9s forwards;
+        }
+
+        .converter-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.3rem, 4vw, 1.7rem);
+            color: var(--accent-primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .converter-grid {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .converter-group {
+            margin-bottom: 16px;
+        }
+
+        .converter-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .converter-label {
+            display: flex;
+            align-items: center;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+        }
+
+        .converter-label .label-flag {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .input-row > * {
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .input-row > *:last-child {
+            margin-right: 0;
+        }
+
+        .converter-input {
+            font-family: var(--font-clock);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-heading);
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--heart-3);
+            border-radius: 12px;
+            padding: 12px 14px;
+            min-height: 48px;
+            min-width: 0;
+            flex: 1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            transition: border-color 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .converter-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.15);
+        }
+
+        .converter-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0;
+            font-size: 24px;
+            color: var(--accent-secondary);
+        }
+
+        /* ========== SMART LABEL ========== */
+        .smart-label {
+            text-align: center;
+            padding: 16px 12px;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            font-weight: 600;
+            color: var(--accent-primary);
+            background: rgba(233, 30, 99, 0.06);
+            border-radius: 12px;
+            margin-top: 16px;
+            transition: opacity 0.4s var(--ease-smooth);
+            min-height: 3em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            text-align: center;
+            padding: 32px 16px 24px;
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease-out 1.1s forwards;
+        }
+
+        .footer-text {
+            font-family: var(--font-body);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            color: var(--text-caption);
+            font-weight: 600;
+        }
+
+        /* ========== CONFETTI HEARTS ========== */
+        .confetti-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 20px;
+            will-change: transform, opacity;
+            animation: confettiFall 1.5s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(0.3);
+            }
+        }
+
+        /* ========== DESKTOP LAYOUT ========== */
+        @media (min-width: 768px) {
+            .container {
+                padding: 32px 24px;
+            }
+
+            header {
+                padding: 40px 0 24px;
+            }
+
+            .cards-wrapper {
+                flex-direction: row;
+                justify-content: center;
+                align-items: stretch;
+            }
+
+            .card {
+                flex: 1;
+                max-width: 380px;
+            }
+
+            .thread-container {
+                flex-direction: column;
+                padding: 0 20px;
+                min-width: 60px;
+            }
+
+            .thread-line {
+                width: 60px;
+                height: 2px;
+                background: repeating-linear-gradient(
+                    to right,
+                    var(--accent-secondary) 0px,
+                    var(--accent-secondary) 6px,
+                    transparent 6px,
+                    transparent 12px
+                );
+            }
+
+            .converter-grid {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .converter-group {
+                flex: 1;
+                margin-bottom: 0;
+                margin-right: 16px;
+            }
+
+            .converter-group:last-child {
+                margin-right: 0;
+            }
+
+            .converter-arrow {
+                padding: 0 8px;
+                align-self: center;
+                margin-top: 28px;
+            }
+
+            .love-quote {
+                margin-bottom: 32px;
+            }
+        }
+
+        /* ========== SMALL SCREENS ========== */
+        @media (max-width: 374px) {
+            .container {
+                padding: 16px 12px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .converter-card {
+                padding: 20px 16px;
+            }
+        }
+
+        /* ========== ACCESSIBILITY ========== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .floating-hearts {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== FLOATING HEARTS BACKGROUND ========== -->
+    <div class="floating-hearts" aria-hidden="true">
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💓</div>
+        <div class="floating-heart">❤️</div>
+        <div class="floating-heart">💘</div>
+        <div class="floating-heart">💝</div>
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💓</div>
+        <div class="floating-heart">❤️</div>
+        <div class="floating-heart">💘</div>
+        <div class="floating-heart">💝</div>
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💓</div>
+    </div>
+
+    <div class="container">
+        <!-- ========== HEADER ========== -->
+        <header>
+            <h1 class="hero-heading">Não importa o fuso horário, meu coração está sempre no seu horário ❤️</h1>
+            <p class="distance-label">8.030 km de distância, 0 cm entre nossos corações 💕</p>
+            <p class="time-gap-label">8h30 de diferença — mas sempre juntos 🕐</p>
+        </header>
+
+        <!-- ========== LOVE QUOTE ========== -->
+        <p class="love-quote" id="loveQuote" aria-live="polite"></p>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <main>
+            <!-- ========== LIVE CLOCKS ========== -->
+            <section aria-label="Relógios ao vivo">
+                <div class="cards-wrapper">
+                    <!-- Jai's Card - Surat, India -->
+                    <div class="card card-jai">
+                        <div class="card-header">
+                            <span class="card-flag" aria-hidden="true">🇮🇳</span>
+                            <div>
+                                <div class="card-title">Jai</div>
+                                <div class="card-subtitle">Surat, Gujarat</div>
+                            </div>
+                        </div>
+                        <div class="live-clock">
+                            <div class="clock-time" id="clockJai" aria-label="Hora atual em Surat">--:--:--</div>
+                            <div class="clock-date" id="dateJai">---</div>
+                            <div class="clock-zone-label">IST (GMT+5:30)</div>
+                        </div>
+                    </div>
+
+                    <!-- Connecting Thread -->
+                    <div class="thread-container" aria-hidden="true">
+                        <div class="thread-line"></div>
+                        <div class="thread-heart" id="threadHeart" role="button" aria-label="Clique para surpresa de corações" tabindex="0">❤️</div>
+                        <div class="thread-line"></div>
+                    </div>
+
+                    <!-- Ana's Card - Curitiba, Brazil -->
+                    <div class="card card-ana">
+                        <div class="card-header">
+                            <span class="card-flag" aria-hidden="true">🇧🇷</span>
+                            <div>
+                                <div class="card-title">Ana</div>
+                                <div class="card-subtitle">Curitiba, Paraná</div>
+                            </div>
+                        </div>
+                        <div class="live-clock">
+                            <div class="clock-time" id="clockAna" aria-label="Hora atual em Curitiba">--:--:--</div>
+                            <div class="clock-date" id="dateAna">---</div>
+                            <div class="clock-zone-label">BRT (GMT-3)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TIME CONVERTER ========== -->
+            <section class="converter-section" aria-label="Conversor de fuso horário">
+                <div class="converter-card">
+                    <h2 class="converter-title">Converta Nosso Tempo 💫</h2>
+                    <div class="converter-grid">
+                        <!-- IST Input -->
+                        <div class="converter-group">
+                            <label class="converter-label" for="istInput">
+                                <span class="label-flag">🇮🇳</span>
+                                Horário de Surat (IST)
+                            </label>
+                            <div class="input-row">
+                                <input
+                                    type="datetime-local"
+                                    id="istInput"
+                                    class="converter-input"
+                                    aria-label="Selecione data e hora em horário indiano"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="converter-arrow" aria-hidden="true">
+                            <span class="desktop-arrow" style="display:none;">⇄</span>
+                            <span class="mobile-arrow">⇅</span>
+                        </div>
+
+                        <!-- BRT Input -->
+                        <div class="converter-group">
+                            <label class="converter-label" for="brtInput">
+                                <span class="label-flag">🇧🇷</span>
+                                Horário de Curitiba (BRT)
+                            </label>
+                            <div class="input-row">
+                                <input
+                                    type="datetime-local"
+                                    id="brtInput"
+                                    class="converter-input"
+                                    aria-label="Selecione data e hora em horário brasileiro"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Label -->
+                    <div class="smart-label" id="smartLabel" aria-live="polite">
+                        Escolha um horário acima para converter 💕
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ========== FOOTER ========== -->
+        <footer>
+            <p class="footer-text">Feito com todo meu amor 💖 por Jai, para sua Ana</p>
+        </footer>
+    </div>
+
+    <script>
+        /* ========== CONSTANTS ========== */
+        const TZ_IST = 'Asia/Kolkata';
+        const TZ_BRT = 'America/Sao_Paulo';
+
+        /* ========== ROMANTIC QUOTES ========== */
+        const quotes = [
+            "A distância é apenas um teste para ver até onde o amor pode viajar. 💫",
+            "Você é meu lugar favorito no mundo. 🌍",
+            "Mesmo longe, meu coração sempre te encontra. 💓",
+            "O amor não conhece distância; não tem continente; seus olhos são para as estrelas. ✨",
+            "Cada segundo sem você é um segundo que eu conto até te ver de novo. ⏳",
+            "Você é o primeiro pensamento do meu dia e o último da minha noite. 🌙",
+            "Nosso amor é mais forte que qualquer fuso horário. 🕰️",
+            "Te amo em qualquer meridiano, paralelo ou hemisfério. 🌎",
+            "Distância significa tão pouco quando alguém significa tanto. 💝",
+            "Meu coração é seu, não importa quantos quilômetros nos separem. 💖",
+            "Enquanto olhamos o mesmo céu, nunca estaremos realmente separados. 🌅",
+            "Você não está aqui, mas sinto você em cada batida do meu coração. 💗",
+            "Um dia a distância será apenas uma lembrança. Nosso amor será para sempre. ♾️"
+        ];
+
+        /* ========== DISPLAY RANDOM QUOTE ========== */
+        function showRandomQuote() {
+            const quoteEl = document.getElementById('loveQuote');
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            quoteEl.textContent = `"${quotes[randomIndex]}"`;
+        }
+        showRandomQuote();
+
+        /* ========== FORMAT HELPERS ========== */
+        function formatTime(date, tz) {
+            return new Intl.DateTimeFormat('pt-BR', {
+                timeZone: tz,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).format(date);
+        }
+
+        function formatDate(date, tz) {
+            return new Intl.DateTimeFormat('pt-BR', {
+                timeZone: tz,
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            }).format(date);
+        }
+
+        function formatShortTime(date, tz) {
+            return new Intl.DateTimeFormat('pt-BR', {
+                timeZone: tz,
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            }).format(date);
+        }
+
+        function formatShortDate(date, tz) {
+            return new Intl.DateTimeFormat('pt-BR', {
+                timeZone: tz,
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }).format(date);
+        }
+
+        /* ========== LIVE CLOCKS ========== */
+        let prevTimeJai = '';
+        let prevTimeAna = '';
+
+        function updateClocks() {
+            const now = new Date();
+
+            const timeJai = formatTime(now, TZ_IST);
+            const timeAna = formatTime(now, TZ_BRT);
+
+            updateClockDisplay('clockJai', timeJai, prevTimeJai);
+            updateClockDisplay('clockAna', timeAna, prevTimeAna);
+
+            prevTimeJai = timeJai;
+            prevTimeAna = timeAna;
+
+            document.getElementById('dateJai').textContent = formatDate(now, TZ_IST);
+            document.getElementById('dateAna').textContent = formatDate(now, TZ_BRT);
+        }
+
+        function updateClockDisplay(elementId, newTime, oldTime) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+
+            if (oldTime === newTime) return;
+
+            // Build spans for each character
+            let html = '';
+            for (let i = 0; i < newTime.length; i++) {
+                const ch = newTime[i];
+                const oldCh = oldTime ? oldTime[i] : '';
+                const changed = ch !== oldCh;
+                html += `<span class="clock-digit${changed ? ' changing' : ''}">${ch}</span>`;
+            }
+            el.innerHTML = html;
+        }
+
+        // Start clocks
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        /* ========== TIMEZONE CONVERSION ========== */
+        // Get parts for a specific timezone from a Date object
+        function getDateTimeParts(date, tz) {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: tz,
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).formatToParts(date);
+
+            const obj = {};
+            parts.forEach(p => { obj[p.type] = p.value; });
+
+            // Handle midnight case (hour = 24 in some locales)
+            let hour = obj.hour === '24' ? '00' : obj.hour;
+
+            return `${obj.year}-${obj.month}-${obj.day}T${hour}:${obj.minute}`;
+        }
+
+        // Parse a datetime-local value as if it's in the given timezone, return a UTC Date
+        function parseDateInTimezone(datetimeStr, tz) {
+            // datetimeStr is like "2024-06-15T14:30"
+            if (!datetimeStr) return null;
+
+            const [datePart, timePart] = datetimeStr.split('T');
+            const [year, month, day] = datePart.split('-').map(Number);
+            const [hour, minute] = timePart.split(':').map(Number);
+
+            // Create a date that we'll adjust
+            // We use a trick: create the date in UTC, then find the offset for that timezone
+            const testDate = new Date(Date.UTC(year, month - 1, day, hour, minute, 0));
+
+            // Get what this UTC time looks like in the target timezone
+            const inTz = getDateTimeParts(testDate, tz);
+            const [tzDate, tzTime] = inTz.split('T');
+            const [tzY, tzM, tzD] = tzDate.split('-').map(Number);
+            const [tzH, tzMin] = tzTime.split(':').map(Number);
+
+            // Calculate offset in minutes
+            const utcMinutes = year * 525960 + (month - 1) * 43800 + day * 1440 + hour * 60 + minute;
+            const tzMinutes = tzY * 525960 + (tzM - 1) * 43800 + tzD * 1440 + tzH * 60 + tzMin;
+            const offsetMinutes = tzMinutes - utcMinutes;
+
+            // The real UTC time = local time - offset
+            const realUtc = new Date(Date.UTC(year, month - 1, day, hour, minute, 0) - offsetMinutes * 60000);
+
+            // Verify and correct (handles DST edge cases)
+            const verify = getDateTimeParts(realUtc, tz);
+            if (verify !== datetimeStr) {
+                // Small correction needed, try shifting
+                const [vDate, vTime] = verify.split('T');
+                const [vY, vM, vD] = vDate.split('-').map(Number);
+                const [vH, vMin] = vTime.split(':').map(Number);
+                const diffMs = ((hour - vH) * 60 + (minute - vMin)) * 60000
+                    + ((day - vD) * 86400000)
+                    + ((month - vM) * 30 * 86400000);
+                return new Date(realUtc.getTime() + diffMs);
+            }
+
+            return realUtc;
+        }
+
+        /* ========== CONVERTER INPUTS ========== */
+        const istInput = document.getElementById('istInput');
+        const brtInput = document.getElementById('brtInput');
+        const smartLabel = document.getElementById('smartLabel');
+
+        // Initialize with current time
+        function initConverterInputs() {
+            const now = new Date();
+            istInput.value = getDateTimeParts(now, TZ_IST);
+            brtInput.value = getDateTimeParts(now, TZ_BRT);
+            updateSmartLabel(now);
+        }
+
+        function updateSmartLabel(utcDate) {
+            const istTime = formatShortTime(utcDate, TZ_IST);
+            const istDate = formatShortDate(utcDate, TZ_IST);
+            const brtTime = formatShortTime(utcDate, TZ_BRT);
+            const brtDate = formatShortDate(utcDate, TZ_BRT);
+
+            const istStr = `${istTime} (${istDate})`;
+            const brtStr = `${brtTime} (${brtDate})`;
+
+            smartLabel.textContent = `Quando é ${istStr} em Surat, é ${brtStr} em Curitiba 💕`;
+        }
+
+        let isUpdating = false;
+
+        istInput.addEventListener('input', function () {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const val = istInput.value;
+            if (val) {
+                const utcDate = parseDateInTimezone(val, TZ_IST);
+                if (utcDate) {
+                    brtInput.value = getDateTimeParts(utcDate, TZ_BRT);
+                    updateSmartLabel(utcDate);
+                }
+            }
+
+            isUpdating = false;
+        });
+
+        brtInput.addEventListener('input', function () {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const val = brtInput.value;
+            if (val) {
+                const utcDate = parseDateInTimezone(val, TZ_BRT);
+                if (utcDate) {
+                    istInput.value = getDateTimeParts(utcDate, TZ_IST);
+                    updateSmartLabel(utcDate);
+                }
+            }
+
+            isUpdating = false;
+        });
+
+        initConverterInputs();
+
+        /* ========== RESPONSIVE ARROW ========== */
+        function updateArrow() {
+            const desktopArrow = document.querySelector('.desktop-arrow');
+            const mobileArrow = document.querySelector('.mobile-arrow');
+            if (window.innerWidth >= 768) {
+                desktopArrow.style.display = 'inline';
+                mobileArrow.style.display = 'none';
+            } else {
+                desktopArrow.style.display = 'none';
+                mobileArrow.style.display = 'inline';
+            }
+        }
+        updateArrow();
+        window.addEventListener('resize', updateArrow);
+
+        /* ========== EASTER EGG — HEART CONFETTI ========== */
+        const threadHeart = document.getElementById('threadHeart');
+
+        function createConfetti(x, y) {
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💘', '💝', '🩷', '🦋'];
+            const count = 20;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-heart';
+                el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const distance = 80 + Math.random() * 120;
+                const cx = Math.cos(angle) * distance;
+                const cy = Math.sin(angle) * distance - 40;
+                const cr = (Math.random() - 0.5) * 720;
+
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.setProperty('--cx', cx + 'px');
+                el.style.setProperty('--cy', cy + 'px');
+                el.style.setProperty('--cr', cr + 'deg');
+                el.style.fontSize = (14 + Math.random() * 16) + 'px';
+
+                document.body.appendChild(el);
+
+                el.addEventListener('animationend', () => el.remove());
+            }
+        }
+
+        function handleHeartClick(e) {
+            e.preventDefault();
+            const rect = threadHeart.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            createConfetti(x, y);
+        }
+
+        threadHeart.addEventListener('click', handleHeartClick);
+        threadHeart.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleHeartClick(e);
+            }
+        });
+    </script>
+</body>
+</html>
